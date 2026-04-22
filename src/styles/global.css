@@ -8,7 +8,7 @@
    versions of Tailwind did.
 
    Everything declared inside @theme becomes a Tailwind utility
-   class automatically. For example, `--color-ink: #E9E9E6;` gives
+   class automatically. For example, `--color-ink: #1A1815;` gives
    us classes like `text-ink`, `bg-ink`, and `border-ink`.
    ============================================================= */
 
@@ -19,19 +19,26 @@
 /* -------------------------------------------------------------
    Design tokens for ikelly.dev
 
-   Palette direction: dark, quiet, type-driven. Intentionally
-   distinct from The Rigmaker (which is warm cream + craftsman
-   green and uses the Fraunces + Inter pair). This site uses a
-   near-black background, a soft off-white ink color, and two
-   brand accents pulled from the logos themselves.
+   Palette direction: warm cream, gallery feel. The Travel By MK
+   and 954 Web Studio logos both sit on cream or mint backgrounds
+   in their own artwork. By matching the page to that same paper
+   tone, the logo backgrounds dissolve into the page and only the
+   painted elements (the coral hotel, the teal atom, the script
+   name) carry color. Attention lands on those marks, not on the
+   cards themselves.
+
+   This palette is also intentionally distinct from The Rigmaker,
+   which uses Fraunces + Inter and a craftsman warm green. Same
+   cream family, but paired with Geist Sans and bolder brand
+   accents instead of Fraunces display type.
    ------------------------------------------------------------- */
 @theme {
   /* Core surface colors */
-  --color-bg: #0B0C0E;        /* page background, near-black but slightly warm */
-  --color-ink: #E9E9E6;       /* primary text, soft off-white to avoid eye strain */
-  --color-mute: #8A8F98;      /* secondary text like taglines, enough contrast to read */
-  --color-surface: #0B0C0E;   /* card background matches the page, so only the border defines the card edge */
-  --color-hairline: #232629;  /* 1px borders, barely visible but defines edges */
+  --color-bg: #F5F1EA;        /* page background, warm paper that matches the cream in both logos */
+  --color-ink: #1A1815;       /* primary text, dark warm ink instead of pure black (pure black feels harsh on cream) */
+  --color-mute: #7A756A;      /* secondary text like taglines, a warm mid-gray that recedes but stays readable */
+  --color-surface: #F5F1EA;   /* card background matches the page, so only the hairline border defines the edge */
+  --color-hairline: #E4DFD5;  /* 1px border, just barely darker than the page, a whisper of an edge */
 
   /* Brand accents, one per card, each pulled from its logo */
   --color-travel: #F89D7C;    /* TravelByMK coral, matches the script and sun in the logo */
@@ -81,13 +88,15 @@ body {
 }
 
 /* Card specific accents. Using data attributes keeps the HTML clean
-   and lets us swap accents per card without extra Tailwind soup. */
+   and lets us swap accents per card without extra Tailwind soup.
+   On a cream background, the shadows are lower opacity so they
+   feel like a soft halo rather than a hard glow. */
 .card[data-brand="travel"]:hover {
   border-color: var(--color-travel);
-  box-shadow: 0 0 0 1px var(--color-travel), 0 20px 40px -20px rgba(248, 157, 124, 0.25);
+  box-shadow: 0 0 0 1px var(--color-travel), 0 20px 40px -20px rgba(248, 157, 124, 0.35);
 }
 
 .card[data-brand="studio"]:hover {
   border-color: var(--color-studio);
-  box-shadow: 0 0 0 1px var(--color-studio), 0 20px 40px -20px rgba(42, 157, 157, 0.25);
+  box-shadow: 0 0 0 1px var(--color-studio), 0 20px 40px -20px rgba(42, 157, 157, 0.35);
 }
