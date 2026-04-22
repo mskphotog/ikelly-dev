@@ -1,0 +1,93 @@
+/* =============================================================
+   global.css
+
+   This is the single stylesheet for the whole site.
+   Astro + Tailwind v4 uses CSS-first configuration, which means
+   we declare our custom design tokens right here with @theme
+   instead of in a separate tailwind.config.js file like older
+   versions of Tailwind did.
+
+   Everything declared inside @theme becomes a Tailwind utility
+   class automatically. For example, `--color-ink: #E9E9E6;` gives
+   us classes like `text-ink`, `bg-ink`, and `border-ink`.
+   ============================================================= */
+
+/* Import the full Tailwind framework. This single line brings in
+   all the reset, utilities, and variant engine. */
+@import "tailwindcss";
+
+/* -------------------------------------------------------------
+   Design tokens for ikelly.dev
+
+   Palette direction: dark, quiet, type-driven. Intentionally
+   distinct from The Rigmaker (which is warm cream + craftsman
+   green and uses the Fraunces + Inter pair). This site uses a
+   near-black background, a soft off-white ink color, and two
+   brand accents pulled from the logos themselves.
+   ------------------------------------------------------------- */
+@theme {
+  /* Core surface colors */
+  --color-bg: #0B0C0E;        /* page background, near-black but slightly warm */
+  --color-ink: #E9E9E6;       /* primary text, soft off-white to avoid eye strain */
+  --color-mute: #8A8F98;      /* secondary text like taglines, enough contrast to read */
+  --color-surface: #0B0C0E;   /* card background matches the page, so only the border defines the card edge */
+  --color-hairline: #232629;  /* 1px borders, barely visible but defines edges */
+
+  /* Brand accents, one per card, each pulled from its logo */
+  --color-travel: #F89D7C;    /* TravelByMK coral, matches the script and sun in the logo */
+  --color-studio: #2A9D9D;    /* 954 Web Studio teal, matches the circle ring */
+
+  /* Typography. Geist Sans is a modern geometric sans serif.
+     Picking a single family keeps the page calm and minimal. */
+  --font-sans: 'Geist', ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+/* -------------------------------------------------------------
+   Base element styles
+
+   Tailwind v4 ships with a reset, but we layer in a few small
+   defaults here: smooth scrolling, antialiased text, and the
+   body background and font that apply sitewide.
+   ------------------------------------------------------------- */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  /* -webkit-font-smoothing gives Mac users crisper type. */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* -------------------------------------------------------------
+   Card hover accents
+
+   Each card gets its own accent color, revealed on hover.
+   We write this as a tiny piece of custom CSS rather than inline
+   Tailwind so the color logic lives next to the tokens. Tailwind
+   arbitrary values would also work but this reads cleaner.
+   ------------------------------------------------------------- */
+.card {
+  /* Smooth, subtle transitions on the properties we actually animate. */
+  transition: border-color 250ms ease, transform 250ms ease, box-shadow 250ms ease;
+}
+
+.card:hover {
+  /* Lift the card by a single pixel. Anything more feels animated. */
+  transform: translateY(-2px);
+}
+
+/* Card specific accents. Using data attributes keeps the HTML clean
+   and lets us swap accents per card without extra Tailwind soup. */
+.card[data-brand="travel"]:hover {
+  border-color: var(--color-travel);
+  box-shadow: 0 0 0 1px var(--color-travel), 0 20px 40px -20px rgba(248, 157, 124, 0.25);
+}
+
+.card[data-brand="studio"]:hover {
+  border-color: var(--color-studio);
+  box-shadow: 0 0 0 1px var(--color-studio), 0 20px 40px -20px rgba(42, 157, 157, 0.25);
+}

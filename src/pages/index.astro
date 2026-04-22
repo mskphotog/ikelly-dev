@@ -1,0 +1,169 @@
+---
+/* =============================================================
+   src/pages/index.astro
+
+   This is the one and only page of ikelly.dev. Astro calls the
+   block above the triple-dash fence the "frontmatter" and it
+   runs on the server at build time. Everything below the fence
+   is the HTML that gets sent to the browser.
+
+   We do three things in the frontmatter:
+   1. Import our global stylesheet so Tailwind and our design
+      tokens are available.
+   2. Import the Image component, which is Astro's built-in
+      tool for serving optimized images at multiple sizes.
+   3. Import the two logo files. Because they live in
+      src/assets and Astro knows about them at build time, it
+      will generate smaller webp versions automatically.
+   ============================================================= */
+
+import '../styles/global.css';
+import { Image } from 'astro:assets';
+import travelLogo from '../assets/travelbymk-logo.png';
+import studioLogo from '../assets/954-web-studio-logo.png';
+
+/* -------------------------------------------------------------
+   Page copy
+
+   Keeping these strings at the top of the file makes it easy to
+   edit later without hunting through the markup.
+   ------------------------------------------------------------- */
+const pageTitle = 'ikelly.dev';
+const pageDescription = 'Travel By MK and 954 Web Studio, two small businesses run by Mark Kelly out of South Florida.';
+
+/* Each card is described as a small object. If we ever add a
+   third business, we drop it in this array and the layout
+   handles the rest. */
+const cards = [
+  {
+    brand: 'travel',
+    name: 'Travel By MK',
+    tagline: 'Precision Planning, Real Results.',
+    href: 'https://travelbymk.com',
+    logo: travelLogo,
+    logoAlt: 'Travel By MK logo, an illustrated tropical resort with the script name below.',
+  },
+  {
+    brand: 'studio',
+    name: '954 Web Studio',
+    tagline: 'Your Business Deserves a Great Website.',
+    href: 'https://954webstudio.com',
+    logo: studioLogo,
+    logoAlt: '954 Web Studio logo, a teal circular badge reading 954 Web Studio, South Florida.',
+  },
+];
+---
+
+<!--
+  The HTML document. Astro renders this exactly as written and
+  ships zero JavaScript by default, which is perfect for a
+  static one-pager like this.
+-->
+<html lang="en">
+  <head>
+    <!-- Character encoding and mobile scaling, both standard. -->
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Browser tab title and search engine description. -->
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+
+    <!-- Open Graph tags control how the page looks when shared
+         on iMessage, Slack, Facebook, LinkedIn, etc. We can add
+         a proper OG image later. -->
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://ikelly.dev" />
+
+    <!-- Favicon. Astro generated a default one at /favicon.svg.
+         We can swap this for a custom mark later. -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Google Fonts: Geist Sans.
+         preconnect lets the browser open the Google connection
+         earlier, so the font arrives faster. display=swap means
+         the browser shows fallback text until Geist loads, so
+         the page never looks blank. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&display=swap"
+    />
+  </head>
+
+  <!--
+    Body layout.
+    - min-h-screen: fill the viewport so the cards vertically center.
+    - flex items-center justify-center: center the content.
+    - px-6: comfortable side padding on mobile.
+    - py-16: top and bottom breathing room.
+  -->
+  <body class="min-h-screen flex items-center justify-center px-6 py-16">
+
+    <!--
+      Main content container.
+      - w-full max-w-4xl: full width on mobile, capped at a readable width on desktop.
+      - grid grid-cols-1 md:grid-cols-2: one column on phones, two on tablets and up.
+      - gap-6: space between cards.
+    -->
+    <main class="w-full max-w-4xl grid grid-cols-1 md:grid-cols-2 gap-6">
+
+      {cards.map((card) => (
+        <!--
+          Each card is a single anchor tag, which makes the entire
+          card clickable, not just the text. target="_blank" opens
+          the destination in a new tab so visitors keep ikelly.dev
+          open. rel="noopener" is a small security hardening step
+          to prevent the new tab from accessing window.opener.
+
+          data-brand is read by global.css to pick the right
+          hover accent color for each card.
+        -->
+        <a
+          href={card.href}
+          target="_blank"
+          rel="noopener"
+          data-brand={card.brand}
+          aria-label={`${card.name}: ${card.tagline}`}
+          class="card flex flex-col items-center text-center bg-surface border border-hairline rounded-2xl p-10 no-underline"
+        >
+          <!--
+            Logo container. We cap the logo box at 180px wide and
+            keep the image fully contained so neither logo is
+            cropped or distorted.
+
+            Astro's <Image> component is doing work here: it
+            generates smaller webp versions at build time, sets
+            width and height attributes so the browser reserves
+            space before the image loads (prevents layout shift),
+            and lazy-loads if below the fold.
+          -->
+          <div class="w-44 h-44 flex items-center justify-center mb-8">
+            <Image
+              src={card.logo}
+              alt={card.logoAlt}
+              width={360}
+              height={360}
+              loading="eager"
+              class="max-w-full max-h-full object-contain"
+            />
+          </div>
+
+          <!-- Business name. Medium weight Geist, tight tracking. -->
+          <h2 class="text-2xl font-medium text-ink tracking-tight mb-2">
+            {card.name}
+          </h2>
+
+          <!-- Tagline. Muted color so it reads as secondary. -->
+          <p class="text-sm text-mute leading-relaxed max-w-xs">
+            {card.tagline}
+          </p>
+        </a>
+      ))}
+
+    </main>
+  </body>
+</html>
